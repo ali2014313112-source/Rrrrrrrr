@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العد التنازلي لرمضان 1448 هـ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b132b, #1c2541, #0f172a);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .moon {
+      font-size: 42px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      color: #facc15;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .time-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .time-num {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .time-label {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .weeks-title {
+      text-align: right;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .weeks-progress {
+      font-size: 0.8rem;
+      color: #facc15;
+    }
+
+    .weeks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .week-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: all 0.25s ease;
+    }
+
+    .week-item.done {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.6);
+    }
+
+    .week-info {
+      text-align: right;
+    }
+
+    .week-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .week-dates {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .checkbox {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: bold;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .week-item.done .checkbox {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .week-item.done .week-name {
+      text-decoration: line-through;
+      color: #a7f3d0;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    .ramadan-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #a7f3d0;
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="moon">🌙</div>
+    <h1>العد التنازلي لرمضان 1448 هـ</h1>
+    <p class="subtitle">بداية متوقعة: الاثنين 8 فبراير 2027</p>
+
+    <div id="ramadanBanner" class="ramadan-banner">مبارك عليك الشهر! رمضان كريم ✨</div>
+
+    <div class="countdown" id="countdownBox">
+      <div class="time-box">
+        <span class="time-num" id="days">00</span>
+        <span class="time-label">يوم</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="hours">00</span>
+        <span class="time-label">ساعة</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="minutes">00</span>
+        <span class="time-label">دقيقة</span>
+      </div>
+      <div class="time-box">
+        <span class="time-num" id="seconds">00</span>
+        <span class="time-label">ثانية</span>
+      </div>
+    </div>
+
+    <div class="weeks-title">
+      <span>تقدم الأسابيع (تلقائي كل 7 أيام)</span>
+      <span class="weeks-progress" id="progressText">0 / 7</span>
+    </div>
+
+    <div class="weeks-list" id="weeksList"></div>
+
+    <p class="footer-note">يعتمد التوقيت على ساعة جهازك • يُؤكد رمضان رسمياً برؤية الهلال</p>
+  </div>
+
+  <script>
+    // تاريخ البداية: 21 ديسمبر 2026
+    const startDate = new Date("2026-12-21T00:00:00").getTime();
+    // تاريخ بداية رمضان المتوقع: 8 فبراير 2027 (بعد 49 يوماً = 7 أسابيع)
+    const targetDate = new Date("2027-02-08T00:00:00").getTime();
+
+    const weeks = [
+      { name: "الأسبوع 1", range: "21 ديسمبر - 28 ديسمبر 2026" },
+      { name: "الأسبوع 2", range: "28 ديسمبر 2026 - 4 يناير 2027" },
+      { name: "الأسبوع 3", range: "4 يناير - 11 يناير 2027" },
+      { name: "الأسبوع 4", range: "11 يناير - 18 يناير 2027" },
+      { name: "الأسبوع 5", range: "18 يناير - 25 يناير 2027" },
+      { name: "الأسبوع 6", range: "25 يناير - 1 فبراير 2027" },
+      { name: "الأسبوع 7", range: "1 فبراير - 8 فبراير 2027" }
+    ];
+
+    const weekMs = 7 * 24 * 60 * 60 * 1000;
+
+    function updateTimer() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownBox").style.display = "none";
+        document.getElementById("ramadanBanner").style.display = "block";
+      } else {
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("days").textContent = String(d).padStart(2, "0");
+        document.getElementById("hours").textContent = String(h).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+      }
+
+      const listEl = document.getElementById("weeksList");
+      listEl.innerHTML = "";
+      let completedCount = 0;
+
+      weeks.forEach((w, i) => {
+        const weekEndTime = startDate + (i + 1) * weekMs;
+        const isDone = now >= weekEndTime;
+        if (isDone) completedCount++;
+
+        const item = document.createElement("div");
+        item.className = "week-item" + (isDone ? " done" : "");
+        item.innerHTML = `
+          <div class="week-info">
+            <div class="week-name">${w.name}</div>
+            <div class="week-dates">${w.range}</div>
+          </div>
+          <div class="checkbox">✓</div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      document.getElementById("progressText").textContent = `${completedCount} / 7`;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
